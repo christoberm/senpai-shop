@@ -23,6 +23,9 @@ function Login() {
     }
 
     if (email === storageValue.email && password === storageValue.password) {
+      storageValue.isLoginedIn = true;
+
+      localStorage.setItem("user", JSON.stringify(storageValue));
       navigate("/");
     }else{
       setLoginError(true);
