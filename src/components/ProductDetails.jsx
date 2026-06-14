@@ -33,7 +33,7 @@ function ProductDetails() {
         className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden"
       >
         <div className="flex flex-col lg:flex-row">
-          {/* Product Image */}
+          
           <div className="lg:w-1/2 bg-gray-50 flex items-center justify-center p-8">
             <img
               src={product.thumbnail}
@@ -42,7 +42,6 @@ function ProductDetails() {
             />
           </div>
 
-          {/* Product Info */}
           <div className="lg:w-1/2 p-8 flex flex-col justify-center">
             <span className="inline-block bg-blue-100 text-blue-600 text-sm font-medium px-3 py-1 rounded-full mb-4 w-fit">
               {product.category}
@@ -67,7 +66,6 @@ function ProductDetails() {
           </div>
         </div>
 
-        {/* Description Section */}
         <div className="border-t border-gray-200 p-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
             Product Description

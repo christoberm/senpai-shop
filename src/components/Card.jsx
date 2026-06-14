@@ -79,7 +79,6 @@ function Card() {
               key={product.id}
               className="w-72 bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
             >
-              {/* Cart Button */}
               <div className="flex justify-end p-3">
                 <button
                   onClick={() => handleCart(product)}
@@ -93,7 +92,6 @@ function Card() {
                 </button>
               </div>
 
-              {/* Product Image */}
               <div className="px-4 cursor-pointer">
                 <img
                   src={product.thumbnail}
@@ -111,7 +109,6 @@ function Card() {
                 />
               </div>
 
-              {/* Product Info */}
               <div className="p-4">
                 <h3 className="text-lg font-semibold text-gray-800 line-clamp-2 min-h-[56px]">
                   {product.title}
