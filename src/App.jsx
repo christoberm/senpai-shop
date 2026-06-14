@@ -9,6 +9,10 @@ import ResetPassword from "./pages/ResetPassword";
 import ShopCard from "./components/ShopCard";
 import { CartProvider } from "./context/CardContext";
 import CartPage from "./pages/CartPage";
+import ProductDetails from "./components/ProductDetails";
+import BuyProduct from "./components/BuyProduct";
+import AddressPage from "./pages/AddressPage";
+import AddressConform from "./pages/AddressConform";
 
 function App() {
   return (
@@ -25,6 +29,16 @@ function App() {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/ShopCard" element={<ShopCard />} />
             <Route path="*" element={<NotFound />} />
+            <Route
+              path="/ProductDetails/:title/:id/:thumbnail/:category/:description"
+              element={<ProductDetails />}
+            />
+            <Route
+              path="/BuyProduct/:title/:id/:thumbnail/:category/:description"
+              element={<BuyProduct />}
+            />
+            <Route path="/AddressPage" element={<AddressPage />} />
+            <Route path="/AddressConform" element={<AddressConform />} />
           </Routes>
         </BrowserRouter>
       </CartProvider>

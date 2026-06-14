@@ -6,7 +6,7 @@ function Home(){
     return(
         <div>
             <Navbar />
-            <main className="mt-32">
+            <main className="mt-24">
                 <Card />
             </main>
         </div>

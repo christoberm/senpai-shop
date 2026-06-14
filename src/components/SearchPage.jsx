@@ -1,8 +1,8 @@
-
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { searchProducts } from "../service/api";
 import Card from "./Card";
+import Navbar from "./Navbar";
 
 function SearchPage() {
   const location = useLocation();
@@ -22,7 +22,10 @@ function SearchPage() {
 
   return (
     <div>
-      <Card products={products} />
+      <Navbar />
+      <div className="mt-24">
+        <Card products={products} />
+      </div>
     </div>
   );
 }

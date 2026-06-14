@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaSearch, FaShoppingCart } from "react-icons/fa";
+import { FaLocationArrow, FaSearch, FaShoppingCart } from "react-icons/fa";
 import { searchProducts } from "../service/api";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CardContext";
@@ -55,11 +55,38 @@ function Navbar() {
     }
 
     setIsLoginedIn(false);
-    navigate("/Login");
   };
 
   const handleLogin = () => {
     navigate("/Login");
+  };
+
+  const handleShopCard = () => {
+    const userData = localStorage.getItem("user");
+    const user = JSON.parse(userData);
+
+    if (user.isLoginedIn === false) {
+      alert("Please login your account");
+      navigate("/Login");
+    } else {
+      navigate("/shopcard");
+    }
+  };
+
+  const handleLocation = () => {
+    const userData = localStorage.getItem("user");
+    const user = JSON.parse(userData);
+
+    const addressData = JSON.parse(localStorage.getItem("addressData") || "{}");
+
+    if (user.isLoginedIn === false) {
+      alert("First Create login or create the account");
+      navigate("/Login");
+    } else if (addressData.isAddressIn === false) {
+      navigate("/AddressPage");
+    } else {
+      navigate("/AddressConform");
+    }
   };
 
   return (
@@ -94,9 +121,19 @@ function Navbar() {
           />
         </div>
 
+        <div
+          onClick={() => {
+            handleLocation();
+          }}
+          className="flex items-center hover:text-blue-500 cursor-pointer transition-all duration-500 relative"
+        >
+          <FaLocationArrow className="px-1 text-3xl" />{" "}
+          <span className="text-xl">Address</span>
+        </div>
+
         <div className="flex items-center">
           <div
-            onClick={() => navigate("/ShopCard")}
+            onClick={handleShopCard}
             className="flex items-center hover:text-blue-500 cursor-pointer transition-all duration-500 relative"
           >
             <FaShoppingCart className="px-1 text-3xl" />
